@@ -2,6 +2,16 @@
 
 A public collection of Claude Code skills and agents for Drupal development.
 
+## Project Description
+
+A Drupal 10 multisite platform for BCBSMA public-facing websites, leveraging Acquia Site Studio, custom Drupal modules, and reusable components to deliver accessible, responsive, and maintainable digital experiences.
+
+## Development Commands
+
+- `npm run dev` - Start the development environment.
+- `npm test` - Run automated tests.
+- `npm run lint` - Check code quality and coding standards.
+
 ## Repository Purpose
 
 This repository distributes reusable skills and agents that any Drupal project can install. It is NOT a Drupal project itself — it's a skill distribution repo.
@@ -124,3 +134,31 @@ Skills follow the [Agent Skills Specification](https://agentskills.io/specificat
 - Each skill is a directory under `skills/` with a `SKILL.md` file
 - SKILL.md has YAML frontmatter with `name` and `description`
 - Keep SKILL.md under 500 lines; use `references/` for details
+
+
+## Coding Conventions
+
+- Follow Drupal coding standards: use two-space indentation,
+  snake_case for PHP functions, and camelCase for class methods.
+- Prioritize PHP and native Drupal APIs over JavaScript whenever
+  technically feasible.
+- Use Drupal Behaviors and the `once()` API when implementing
+  JavaScript functionality.
+- Never modify Drupal core or contributed modules directly.
+- Reuse existing services, components, and utilities before
+  introducing new functionality.
+- Run `npm test` and `npm run lint` before completing code changes
+  when applicable.
+
+  ## Architecture
+
+- `server.js` - Application entry point, responsible for server
+  initialization, middleware configuration, and route registration.
+- `routes/` - Contains API route definitions and request handlers.
+- `db/store.js` - Manages data storage, retrieval, and updates.
+
+Keep routing, application configuration, and data access
+logic separated. Avoid implementing data storage logic
+directly in route handlers.
+
+
